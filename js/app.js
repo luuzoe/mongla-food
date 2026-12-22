@@ -1134,7 +1134,7 @@ function drawDishGrid() {
       '<div class="dish-body">' +
       '<div class="dish-name">' + esc(nm) + "</div>" +
       (nm2 ? '<div class="dish-name2">' + esc(nm2) + "</div>" : "") +
-      '<div class="dish-shop">🏪 ' + esc(shopLabel) + "</div>" +
+      '<div class="dish-shop">' + esc(shopLabel) + "</div>" +
       '<div data-rp="' + d.itemId + '"></div>' +
       '<div class="dish-foot">' + dishFootHTML(d, inCart) + "</div></div></div>";
   }).join("");
@@ -1147,7 +1147,7 @@ function postFootHTML(key, p, inCart) {
   const qty = p.quantity;
   const soldOut = qty !== null && qty !== undefined && qty <= 0;
   const stockLbl = (qty === null || qty === undefined) ? ""
-    : '<span class="muted" style="font-size:11px;margin-right:6px">📦 ' + esc(t("remaining")) + ': ' + qty + '</span>';
+    : '<span class="muted" style="font-size:11px;margin-right:6px">' + esc(t("remaining")) + ': ' + qty + '</span>';
   if (soldOut) return '<span class="dish-price">' + money(p.price) + "</span>" +
     '<span style="font-size:12px;color:#e91e63;font-weight:700">' + esc(t("soldOut")) + '</span>';
   return '<span class="dish-price">' + money(p.price) + "</span>" + stockLbl +
@@ -1161,20 +1161,19 @@ function postCardHTML(p, showShop) {
   const inCart = cart.items[key] ? cart.items[key].qty : 0;
   const click = showShop ? ' onclick="location.hash=\'#/shop/' + p.shopId + "'\"" : "";
   const shopLabel = (showShop && p.shopName)
-    ? '<div class="post-shop" onclick="event.stopPropagation();location.hash=\'#/shop/' + p.shopId + "'\">🏪 " + esc(p.shopName) + "</div>" : "";
+    ? '<div class="post-shop" onclick="event.stopPropagation();location.hash=\'#/shop/' + p.shopId + "'\">" + esc(p.shopName) + "</div>" : "";
   const isNew = p.createdAt && (Date.now() - new Date(p.createdAt).getTime()) < 24 * 3600 * 1000;
   return '<div class="post-card" data-key="' + key + '"' + click + ">" +
     '<div class="post-photo" style="position:relative">' + (p.photoUrl ? '<img src="' + esc(p.photoUrl) + '" alt="" loading="lazy" onclick="event.stopPropagation();openLightbox(\'' + esc(p.photoUrl) + '\')">' : "📢") +
-    (isNew ? '<span style="position:absolute;top:6px;left:6px;background:#e91e63;color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:10px">🆕 NEW</span>' : "") +
+    (isNew ? '<span style="position:absolute;top:6px;left:6px;background:#1c1c1e;color:#fff;font-size:10px;font-weight:700;letter-spacing:.6px;padding:3px 8px;border-radius:999px">NEW</span>' : "") +
     '<button class="fav-star' + (isFav(key) ? ' on' : '') + '" onclick="event.stopPropagation();toggleFav(\'' + key + '\')">' + (isFav(key) ? '\u2605' : '\u2606') + '</button></div>' +
     '<div class="post-body">' +
     '<div class="post-text">' + esc(p.body) + "</div>" +
     shopLabel +
     '<div class="post-foot">' + postFootHTML(key, p, inCart) + "</div>" +
-    '<div class="post-time">🏷️ ' + esc(catName(p.category || "foods")) + " · " + esc(fmtTime(p.createdAt)) + "</div>" +
-    '<div class="post-time" style="font-size:11px">' +
-    (p.deliveryFee ? '🛵 ' + esc(t("deliveryFee")) + ' ¥' + p.deliveryFee + " · " : "") +
-    '⏱️ ' + esc(t("eta30")) + "</div>" +
+    '<div class="post-time">' + esc(catName(p.category || "foods")) +
+    (p.deliveryFee ? " · " + esc(t("deliveryFee")) + " ¥" + p.deliveryFee : "") +
+    " · " + esc(t("eta30")) + "</div>" +
     "</div></div>";
 }
 /* Homepage feed: newest posts across ALL shops (after the product grid). */
@@ -1222,7 +1221,7 @@ function renderFeedPosts() {
         (cat !== "all" ? " — " + esc(catName(cat)) : "") + "</div>";
     return;
   }
-  box.innerHTML = '<h3 style="margin:16px 0 8px">🔥 ' + esc(t("feedTitle")) + "</h3>" +
+  box.innerHTML = '<h3 class="feed-head">' + esc(t("feedTitle")) + "</h3>" +
     '<div class="post-grid">' + list.map(p => postCardHTML(p, true)).join("") + "</div>";
 }
 /* Shop page: all posts by this shop, under the shop info. */
@@ -1425,7 +1424,7 @@ function renderCartBar() {
   if (!bar) return;
   if (!cartCount()) { bar.innerHTML = ""; return; }
   bar.innerHTML =
-    '<div class="cartbar"><div class="tot">🛒 ' + cartCount() + " · " + money(cartTotal()) + "</div>" +
+    '<div class="cartbar"><div class="tot">' + cartCount() + " · " + money(cartTotal()) + "</div>" +
     '<div style="flex:1"></div>' +
     '<button class="btn" onclick="location.hash=\'#/cart\'">' + esc(t("viewCart")) + "</button></div>";
 }

@@ -689,3 +689,65 @@ header.topbar .btn.white {
 .drawer-item .dic { color: #6b6660; }
 /* Feed heading quieter */
 #feedSection h3 { font-size: 17px; font-weight: 800; letter-spacing: .2px; }
+
+/* ===== v165 fine details ===== */
+::selection { background: rgba(194,24,91,.18); }
+html { scrollbar-width: thin; scrollbar-color: #d8d2ce transparent; }
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+h2 { font-size: 20px; font-weight: 800; letter-spacing: .1px; margin: 4px 0 12px; }
+h3 { font-size: 15.5px; font-weight: 700; }
+.feed-head { margin: 20px 2px 10px; font-size: 17px; font-weight: 800; }
+/* Search icon inside the pill */
+.toolbar input[type=search] {
+  padding-left: 42px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 24 24' fill='none' stroke='%238a8580' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.8-3.8'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: 16px center;
+}
+[data-theme="dark"] .toolbar input[type=search] { background-color: #262626; }
+/* Chips stick under search while scrolling the feed */
+.chips {
+  position: sticky; top: 112px; z-index: 39;
+  background: linear-gradient(180deg, var(--bg) 78%, transparent);
+  padding-top: 6px; margin: 0 -2px 10px;
+}
+/* Price + meta typography */
+.dish-price { color: var(--text); font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.post-text { font-size: 15px; font-weight: 650; line-height: 1.55; }
+.post-shop { color: #6b6660; font-size: 12.5px; font-weight: 600; }
+.post-time { color: #9a948f; font-size: 11.5px; margin-top: 3px; }
+.post-foot { margin-top: 8px; }
+.post-foot .btn.small { border-radius: 999px; padding: 7px 18px; font-weight: 700; }
+.qty-ctrl button { border-color: #e6e2df; color: var(--text); font-weight: 700; }
+/* Images fade in instead of popping */
+.post-photo img, .shop-thumb { animation: imgIn .5s ease both; }
+@keyframes imgIn { from { opacity: 0; } to { opacity: 1; } }
+/* Form labels: small, tracked, quiet */
+.field label { font-size: 12px; font-weight: 700; letter-spacing: .4px; color: #8a8580; margin-bottom: 6px; }
+/* Toast: dark pill */
+.ptoast {
+  background: rgba(28,28,30,.94); color: #fff; border: 0;
+  border-radius: 999px; box-shadow: 0 12px 32px rgba(0,0,0,.28);
+  font-weight: 600; backdrop-filter: blur(10px);
+}
+/* Modal: sheet handle + softer scrim */
+.modal-ov { background: rgba(20,16,18,.5); backdrop-filter: blur(3px); }
+.modal { position: relative; padding-top: 22px; }
+.modal::before {
+  content: ""; position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+  width: 40px; height: 4px; border-radius: 999px; background: #e3dedb;
+}
+/* Cart bar: dark floating bar above tap bar */
+.cartbar {
+  left: 12px; right: 12px; bottom: calc(86px + env(safe-area-inset-bottom));
+  max-width: 696px; border-radius: 16px; border: 0;
+  background: #1c1c1e; color: #fff; padding: 10px 10px 10px 18px;
+  box-shadow: 0 14px 36px rgba(0,0,0,.30);
+}
+.cartbar .tot { font-size: 15px; font-variant-numeric: tabular-nums; }
+.cartbar .btn { border-radius: 12px; }
+/* Drawer items: quieter, roomier */
+.drawer-item { padding: 15px 18px; font-size: 15px; font-weight: 600; border-bottom: 1px solid #f3f0ee; }
+.drawer-head { padding: 18px 16px; font-size: 16px; }
+/* Skeleton matches card radius */
+.skel { background: linear-gradient(90deg, #efece9 25%, #f7f4f2 50%, #efece9 75%); background-size: 200% 100%; }
+[data-theme="dark"] .skel { background: linear-gradient(90deg, #262626 25%, #303030 50%, #262626 75%); background-size: 200% 100%; }
