@@ -607,3 +607,85 @@ main.page-enter { animation: pageIn .34s cubic-bezier(.22,.9,.3,1); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* ===== v164 premium redesign: restrained, photo-led, no cartoon ===== */
+:root {
+  --pink: #c2185b; --pink-dark: #a3154e;
+  --bg: #faf9f8; --card: #ffffff; --text: #1c1c1e;
+  --line: #ece9e6; --radius: 14px;
+}
+body { background: var(--bg); }
+/* White glass header, dark type (Uber Eats / Grab style) */
+header.topbar {
+  background: rgba(255,255,255,.86);
+  -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%);
+  color: var(--text); box-shadow: 0 1px 0 rgba(0,0,0,.06);
+  padding: 11px 14px;
+}
+header.topbar .logo { color: var(--text); text-shadow: none; font-size: 18px; font-weight: 800; }
+header.topbar .btn.white {
+  background: transparent; color: var(--text); border: 0; box-shadow: none;
+  font-size: 19px; padding: 4px 8px; min-height: 0;
+}
+[data-theme="dark"] header.topbar { background: rgba(24,24,24,.86); color: var(--text); }
+[data-theme="dark"] header.topbar .logo { color: var(--text); }
+/* Photo hero banner with dark scrim */
+.promo-banner {
+  background:
+    linear-gradient(90deg, rgba(10,8,8,.72) 0%, rgba(10,8,8,.45) 55%, rgba(10,8,8,.08) 100%),
+    url("../img/dish-01.jpg") center / cover no-repeat;
+  border-radius: 16px; padding: 26px 20px; min-height: 118px;
+  display: flex; flex-direction: column; justify-content: center;
+  box-shadow: 0 10px 26px rgba(0,0,0,.18);
+}
+.promo-banner b { font-size: 21px; font-weight: 800; letter-spacing: .2px; }
+.promo-banner span { font-size: 13.5px; opacity: .92; max-width: 75%; }
+.promo-deco { display: none; }
+/* Search: quiet gray pill */
+.toolbar input[type=search] {
+  background: #f1efed; border: 1px solid transparent; box-shadow: none;
+  border-radius: 999px; padding: 12px 18px;
+}
+.toolbar input[type=search]:focus { background: #fff; border-color: #ddd6d2; box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+/* Chips: white, active = black (premium, not candy) */
+.chip, .tab {
+  background: #fff; border: 1px solid #e6e2df; color: var(--text);
+  box-shadow: none; font-weight: 600;
+}
+.chip.active, .tab.active {
+  background: #1c1c1e; color: #fff; border-color: #1c1c1e; box-shadow: none;
+  transform: none;
+}
+[data-theme="dark"] .chip, [data-theme="dark"] .tab { background: #242424; border-color: #333; }
+[data-theme="dark"] .chip.active, [data-theme="dark"] .tab.active { background: #f5f5f5; color: #111; }
+/* Cards: neutral border, soft neutral shadow */
+.card, .post-card {
+  border: 1px solid #efece9; border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(28,28,30,.05);
+}
+.post-photo { border-radius: 16px 16px 0 0; }
+[data-theme="dark"] .card, [data-theme="dark"] .post-card { border-color: rgba(255,255,255,.07); }
+/* Buttons: solid deep rose, minimal glass */
+.btn {
+  background: linear-gradient(180deg, #d81b60, #c2185b);
+  border: 0; border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(194,24,91,.25);
+}
+.btn.ghost { background: #fff; border: 1px solid #e6e2df; color: var(--text); box-shadow: none; }
+.btn.gray { background: #f1efed; color: #444; border: 0; box-shadow: none; }
+.btn.white { background: #fff; color: var(--text); border: 1px solid #e6e2df; box-shadow: none; }
+/* Tap bar: clean white floating, black active */
+.tapbar {
+  background: rgba(255,255,255,.94); border: 1px solid #efece9;
+  border-radius: 20px; box-shadow: 0 10px 30px rgba(28,28,30,.13);
+}
+.tapbar button { color: #8a8580; }
+.tapbar button.active { background: transparent; color: #1c1c1e; }
+.tapbar button.active .ic { color: var(--pink); }
+[data-theme="dark"] .tapbar { background: rgba(30,30,30,.94); border-color: rgba(255,255,255,.08); }
+[data-theme="dark"] .tapbar button.active { color: #fff; }
+/* Drawer head: dark, not pink */
+.drawer-head { background: #1c1c1e; }
+.drawer-item .dic { color: #6b6660; }
+/* Feed heading quieter */
+#feedSection h3 { font-size: 17px; font-weight: 800; letter-spacing: .2px; }
