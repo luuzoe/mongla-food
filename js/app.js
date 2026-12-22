@@ -1024,7 +1024,9 @@ async function viewHome() {
   const app = document.getElementById("app");
   // v151: header already shows the app name — no duplicate title card.
   app.innerHTML =
-    '<div class="promo-banner" onclick="location.hash=\'#/\'"><b>🔥 ' + esc(t("promoTitle")) + '</b>' +
+    '<div class="promo-banner" onclick="location.hash=\'#/\'">' +
+    '<span class="promo-deco" aria-hidden="true">🍜 🍰 🍎 🍦 🍛</span>' +
+    '<b>🔥 ' + esc(t("promoTitle")) + '</b>' +
     '<span>' + esc(t("promoSub")) + '</span></div>' +
     '<div class="toolbar"><input type="search" id="q" placeholder="' + esc(t("searchDishes")) +
       '" value="' + esc(homeFilter.q) + '"></div>' +
@@ -1033,6 +1035,7 @@ async function viewHome() {
   const chips = document.getElementById("chips");
   chips.innerHTML = CATEGORIES.map(c =>
     '<div class="chip' + (homeFilter.cat === c.id ? " active" : "") + '" data-cat="' + c.id + '">' +
+    ({ all: "🍽️ ", foods: "🍜 ", fruits: "🍎 ", rice: "🍛 ", cakes: "🍰 ", icecream: "🍦 " }[c.id] || "") +
     esc(catName(c.id)) + "</div>").join("");
   chips.querySelectorAll(".chip").forEach(ch =>
     ch.onclick = () => { homeFilter.cat = ch.getAttribute("data-cat"); viewHome(); });
