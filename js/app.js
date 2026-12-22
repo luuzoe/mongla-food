@@ -162,43 +162,57 @@ function getPref(k, dflt) {
 async function useMyLocation(fieldId, showCoords) {
   const el = document.getElementById(fieldId);
   if (!el) return;
-  if (!navigator.geolocation) { toast("⚠️ " + t("gpsNotSupported")); return; }
-  toast("📍 " + t("locating"));
-  let best = null, attempts = 0, lastErr = null;
-  const tryOnce = () => new Promise((resolve) => {
-    navigator.geolocation.getCurrentPosition(
-      (pos) => resolve(pos),
-      (err) => { lastErr = err; resolve(null); },
-      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+  if (!navigator.geolocation) { toast("\u26A0\uFE0F " + t("gpsNotSupported")); return; }
+  toast("\uD83D\uDCCD " + t("locating"));
+  // v162: sample continuously with watchPosition (up to 25s), keep every
+  // fix, then take the accuracy-weighted centroid of the good fixes.
+  // Averaging many fixes beats any single getCurrentPosition reading.
+  const fixes = [];
+  let lastErr = null;
+  await new Promise((resolve) => {
+    let done = false;
+    const finish = () => { if (!done) { done = true; try { navigator.geolocation.clearWatch(wid); } catch (e) {} resolve(); } };
+    const wid = navigator.geolocation.watchPosition(
+      (pos) => {
+        fixes.push(pos);
+        const best = Math.min.apply(null, fixes.map(f => f.coords.accuracy));
+        toast("\uD83D\uDCCD " + t("gpsRefining") + " (" + Math.round(best) + "m)");
+        if (best <= 3 || (best <= 5 && fixes.length >= 3)) finish();
+      },
+      (err) => { lastErr = err; if (err.code === 1) finish(); },
+      { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 }
     );
+    setTimeout(finish, 25000);
+    // No fix at all after 15s: give up with the error message below.
+    setTimeout(() => { if (!fixes.length) finish(); }, 15000);
   });
-  while (attempts < 5) {
-    attempts++;
-    const pos = await tryOnce();
-    if (!pos) break;
-    if (!best || pos.coords.accuracy < best.coords.accuracy) best = pos;
-    if (best.coords.accuracy <= 3) break;
-    toast("📍 " + t("gpsRefining") + " (" + Math.round(best.coords.accuracy) + "m)");
-  }
-  if (!best) {
-    if (lastErr && lastErr.code === 1) toast("⚠️ " + t("gpsDenied"));
-    else if (lastErr && (lastErr.code === 2 || lastErr.code === 3)) toast("⚠️ " + t("gpsTurnOn"));
-    else toast("⚠️ " + t("gpsFailed"));
+  if (!fixes.length) {
+    if (lastErr && lastErr.code === 1) toast("\u26A0\uFE0F " + t("gpsDenied"));
+    else if (lastErr && (lastErr.code === 2 || lastErr.code === 3)) toast("\u26A0\uFE0F " + t("gpsTurnOn"));
+    else toast("\u26A0\uFE0F " + t("gpsFailed"));
     return;
   }
-  const lat = best.coords.latitude, lng = best.coords.longitude;
-  const acc = Math.round(best.coords.accuracy);
-  const coordSuffix = showCoords === false ? "" : " (GPS " + lat.toFixed(5) + ", " + lng.toFixed(5) + " ±" + acc + "m)";
+  const bestAcc = Math.min.apply(null, fixes.map(f => f.coords.accuracy));
+  const good = fixes.filter(f => f.coords.accuracy <= Math.max(20, bestAcc * 2.5));
+  let wSum = 0, lat = 0, lng = 0;
+  good.forEach(f => {
+    const w = 1 / (f.coords.accuracy * f.coords.accuracy);
+    wSum += w; lat += f.coords.latitude * w; lng += f.coords.longitude * w;
+  });
+  lat /= wSum; lng /= wSum;
+  const acc = Math.max(3, Math.round(bestAcc / Math.sqrt(good.length)));
+  toast("\uD83D\uDCCD " + t("gpsDone") + " (\u00B1" + acc + "m)");
+  const coordSuffix = showCoords === false ? "" : " (GPS " + lat.toFixed(6) + ", " + lng.toFixed(6) + " \u00B1" + acc + "m)";
   try {
-    const r = await fetch("https://nominatim.openstreetmap.org/reverse?format=json&lat=" + lat + "&lon=" + lng + "&accept-language=my");
+    const r = await fetch("https://nominatim.openstreetmap.org/reverse?format=json&zoom=18&lat=" + lat + "&lon=" + lng + "&accept-language=" + (LANG === "zh" ? "zh" : LANG === "en" ? "en" : "my"));
     const j = await r.json();
     if (j && j.display_name) {
       el.value = j.display_name + coordSuffix;
       return;
     }
   } catch (e) {}
-  if (showCoords === false) { toast("⚠️ " + t("gpsFailed")); return; }
-  el.value = "GPS: " + lat.toFixed(5) + ", " + lng.toFixed(5) + " ±" + acc + "m";
+  if (showCoords === false) { toast("\u26A0\uFE0F " + t("gpsFailed")); return; }
+  el.value = "GPS: " + lat.toFixed(6) + ", " + lng.toFixed(6) + " \u00B1" + acc + "m";
 }
 function setPref(k, v) {
   try { localStorage.setItem("mf_" + k, v); } catch (e) {}
@@ -297,6 +311,7 @@ function onBackButton(e) {
   const st = (e && e.state) || {};
   if (st.g) return; // landed ON the guard entry (came back from a sub-page) — still protected
   if (!window._guardLive) return; // plain back-to-home, no guard involved
+  if (Date.now() - (window._navTapAt || 0) < 800) { armHomeGuard(); return; }
   // Guard was just popped on home — warn once; the next back press exits.
   window._guardLive = false;
   toast("\uD83D\uDC4B " + t("pressAgainExit"));
@@ -306,7 +321,7 @@ window.addEventListener("DOMContentLoaded", boot);
 function boot() {
   try { applyTheme(); } catch (e) {}
   try {
-    document.getElementById("logoBtn").onclick = () => { location.hash = "#/"; };
+    document.getElementById("logoBtn").onclick = () => { window._navTapAt = Date.now(); location.hash = "#/"; };
     document.getElementById("menuBtn").onclick = () => openDrawer();
     document.getElementById("drawerClose").onclick = () => closeDrawer();
     document.getElementById("drawerOverlay").onclick = () => closeDrawer();
@@ -483,7 +498,9 @@ function renderDrawer() {
     { icon: ICONS.gear, label: t("settings"), hash: "#/settings" },
     { icon: ICONS.help, label: t("help"), hash: "#/help" },
     { icon: ICONS.phone, label: t("contactUs"), hash: "#/contact" },
-    { icon: ICONS.logout, label: t("logout"), hash: "#/logout" }
+    currentUser
+      ? { icon: ICONS.logout, label: t("logout"), hash: "#/logout" }
+      : { icon: ICONS.user, label: t("login"), hash: "#/profile" }
   ];
   box.innerHTML = items.map((it, i) =>
     '<div class="drawer-item" data-i="' + i + '"><span class="dic">' + it.icon + "</span><span>" + esc(it.label) + "</span></div>"
@@ -1200,7 +1217,8 @@ function renderFeedPosts() {
   if (!list.length) {
     box.innerHTML = q
       ? '<div class="card center muted">\uD83D\uDD0D ' + esc(t("noResults")) + ' — "' + esc(q) + '"<br><button class="btn small gray" style="margin-top:8px" onclick="clearHomeSearch()">' + esc(t("clearSearch")) + "</button></div>"
-      : '<div class="card center muted">' + esc(t("noPosts")) + "</div>";
+      : '<div class="card center muted">' + esc(t("noPosts")) +
+        (cat !== "all" ? " — " + esc(catName(cat)) : "") + "</div>";
     return;
   }
   box.innerHTML = '<h3 style="margin:16px 0 8px">🔥 ' + esc(t("feedTitle")) + "</h3>" +
@@ -1520,7 +1538,8 @@ async function viewCart() {
   const entries = Object.entries(cart.items);
   if (!entries.length) {
     app.innerHTML = '<p><a href="#/">' + esc(t("backToMenu")) + "</a></p>" +
-      '<div class="card center muted">' + esc(t("emptyCart")) + "</div>";
+      '<div class="card center" style="font-size:16px;font-weight:700;padding:28px 16px">🛒 ' + esc(t("emptyCart")) +
+      '<br><button class="btn" style="margin-top:14px" onclick="location.hash=\'#/\'">' + esc(t("browseMenu")) + "</button></div>";
     return;
   }
   const groups = {};
@@ -3449,7 +3468,7 @@ function renderTapbar() {
     '<span class="ic">' + tb.ic + "</span><span>" + esc(tb.label) + "</span>" +
     (tb.badge ? '<span class="cbadge">' + tb.badge + "</span>" : "") + "</button>").join("");
   bar.querySelectorAll("button").forEach(b =>
-    b.onclick = () => { location.hash = b.getAttribute("data-h"); });
+    b.onclick = () => { window._navTapAt = Date.now(); location.hash = b.getAttribute("data-h"); });
   syncChatTabBadge();
   syncOrderTabBadge();
   syncPendingBadge();

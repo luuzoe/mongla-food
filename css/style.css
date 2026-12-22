@@ -482,3 +482,18 @@ main.page-enter { animation: pageIn .28s ease; }
 /* v158: pull-to-refresh indicator */
 .ptr-ind { position: fixed; top: -44px; left: 50%; transform: translateX(-50%); z-index: 200; background: rgba(255,255,255,.85); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(233,30,99,.3); color: var(--pink-dark); font-size: 13px; font-weight: 700; padding: 8px 16px; border-radius: 20px; box-shadow: 0 4px 14px rgba(0,0,0,.12); transition: top .2s; }
 .ptr-ind.show { top: 60px; }
+
+/* v162 audit fixes: Burmese line-height (descenders were clipping),
+   readable muted text, room above the tap bar, visible fav star. */
+body { line-height: 1.65; }
+h2, h3, .field label, .drawer-item, .lang-opt, .social-btn, .chip, .tab {
+  line-height: 1.7;
+}
+.chip { padding: 8px 14px; }
+main { padding-bottom: 120px; }
+.muted { color: #5f6368; }
+[data-theme="dark"] .muted { color: #b8bcc2; }
+.fav-star { color: #8a8a8a; background: rgba(255,255,255,.95); }
+.drawer { transition: transform .16s ease; }
+.drawer-overlay { transition: opacity .14s; }
+.post-name, .post-shop { line-height: 1.7; }

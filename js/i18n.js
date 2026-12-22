@@ -69,7 +69,7 @@ const STR = {
   helpQ1:             { zh: "如何下单？", my: "အမှာစာ ဘယ်လိုတင်ရမလဲ။", en: "How do I place an order?" },
   helpA1:             { zh: "选择菜品 → 加入购物车 → 结算，订单会直接发送到商家聊天框。", my: "ပစ္စည်းရွေး → ခြင်းထဲထည့် → ငွေရှင်း → အမှာစာက ဆိုင်ရှင် chatbox ဆီ တိုက်ရိုက်ရောက်မယ်။", en: "Pick items → add to cart → check out. Your order goes straight into the shop's chatbox." },
   helpQ2:             { zh: "如何付款？", my: "ငွေဘယ်လိုပေးရမလဲ။", en: "How do I pay?" },
-  helpA2:             { zh: "支持货到付款、WavePay、KBZPay。选择移动支付时，会显示商家的收款账号，转账后填写交易单号即可。", my: "ပစ္စည်းရောက်ငွေချေ、WavePay、KBZPay ရပါတယ်။ Mobile payment ရွေးရင် ဆိုင်ရဲ့ ငွေလက်ခံမယ့် နံပါတ်ပေါ်မယ်၊ ငွေလွှဲပြီးရင် transaction နံပါတ် ရိုက်ထည့်ပါ။", en: "Cash on delivery, WavePay, and KBZPay are supported. For mobile payment, the shop's number is shown — transfer then enter the transaction ID." },
+  helpA2:             { zh: "支持货到付款、WavePay、KBZPay。选择移动支付时，会显示商家的收款账号，转账后填写交易单号即可。", my: "ပစ္စည်းရောက်ငွေချေ၊WavePay、KBZPay ရပါတယ်။ Mobile payment ရွေးရင် ဆိုင်ရဲ့ ငွေလက်ခံမယ့် နံပါတ်ပေါ်မယ်၊ ငွေလွှဲပြီးရင် transaction နံပါတ် ရိုက်ထည့်ပါ။", en: "Cash on delivery, WavePay, and KBZPay are supported. For mobile payment, the shop's number is shown — transfer then enter the transaction ID." },
   helpQ3:             { zh: "我是商家，如何入驻？", my: "ဆိုင်ရှင်ဖြစ်ချင်ရင် ဘယ်လိုလုပ်ရမလဲ။", en: "I'm a shop owner — how do I join?" },
   helpA3:             { zh: "注册时选择“我是商家”，创建店铺和菜单。店铺需要管理员审核通过后才会显示给顾客。", my: "အကောင့်ဖွင့်တုန်း 'ကျွန်ုပ်သည် ဆိုင်ရှင်ပါ' ရွေးပါ၊ ဆိုင်နဲ့ မီနူးထည့်ပါ။ Admin အတည်ပြုပြီးမှ ဝယ်သူတွေ မြင်ရမယ်။", en: "Choose 'I'm a vendor' when registering, then create your shop and menu. Your shop needs admin approval before customers can see it." },
   helpQ4:             { zh: "我是骑手，如何加入？", my: "Deli သမားဖြစ်ချင်ရင် ဘယ်လိုလုပ်ရမလဲ။", en: "I'm a driver — how do I join?" },
@@ -114,7 +114,7 @@ const STR = {
   shopClosedDesc:    { zh: "商家休息中，暂时无法下单", my: "ဆိုင်ပိတ်ထားလို့ အခု မှာလို့မရဘူး", en: "Shop is closed, ordering unavailable right now" },
   done:              { zh: "完成", my: "ပြီးပြီ", en: "Done" },
   themeTitle:        { zh: "外观", my: "အမြင်", en: "Appearance" },
-  darkMode:          { zh: "深色模式", my: "Dark mode", en: "Dark mode" },
+  darkMode:          { zh: "深色模式", my: "အမှောင်မုဒ်", en: "Dark mode" },
   payTxn:            { zh: "交易单号（后6位）", my: "Transaction နံပါတ် (နောက်ဆုံး ၆ လုံး)", en: "Transaction ID (last 6 digits)" },
   newDelivery:       { zh: "🛵 新配送订单！", my: "🛵 အမှာစာအသစ် ရပြီ!", en: "🛵 New delivery available!" },
   history:           { zh: "历史", my: "မှတ်တမ်း", en: "History" },
@@ -137,6 +137,8 @@ const STR = {
   typeMessage:        { zh: "输入消息…", my: "စာရိုက်ပါ…", en: "Type a message…" },
   add:                { zh: "加", my: "ထည့်", en: "Add" },
   cart:               { zh: "购物车", my: "ခြင်းတောင်း", en: "Cart" },
+  browseMenu:        { zh: "浏览菜单", my: "မီနူးကြည့်ရန်", en: "Browse menu" },
+  gpsDone:           { zh: "定位完成", my: "နေရာရပြီ", en: "Location found" },
   emptyCart:          { zh: "购物车是空的", my: "ခြင်းတောင်းဗလာဖြစ်နေသည်", en: "Your cart is empty" },
   total:              { zh: "合计", my: "စုစုပေါင်း", en: "Total" },
   buyNow:             { zh: "下单购买", my: "ဝယ်မည်", en: "Buy now" },
@@ -227,7 +229,7 @@ const STR = {
   tabOrders:         { zh: "订单", my: "အမှာစာ", en: "Orders" },
   savedContact:       { zh: "默认联系信息", my: "မှတ်ထားမယ့် လိပ်စာ/ဖုန်း", en: "Saved address & phone" },
   notifTitle:         { zh: "消息通知", my: "အသိပေးချက်များ", en: "Notifications" },
-  notifDesc:          { zh: "订单状态和聊天新消息提醒（弹窗+提示音）", my: "အမှာစာ အခြေအနေ နဲ့ စကားပြောခန်း စာအသစ် အသိပေးမယ် (popup + အသံ)", en: "Order updates and new chat messages (popup + sound)" },
+  notifDesc:          { zh: "订单状态和聊天新消息提醒（弹窗+提示音）", my: "အမှာစာ အခြေအနေ နဲ့ စကားပြောခန်း စာအသစ် အသိပေးမယ် (အသိပေးစာ + အသံ)", en: "Order updates and new chat messages (popup + sound)" },
   newMessage:         { zh: "有新消息", my: "စာအသစ် ဝင်လာပါတယ်", en: "New message" },
   orderUpdated:       { zh: "订单状态已更新", my: "အမှာစာ အခြေအနေ ပြောင်းသွားပါပြီ", en: "Order status updated" },
   newOrder:           { zh: "有新订单", my: "အမှာစာ အသစ် ဝင်လာပါတယ်", en: "New order received" },
@@ -295,7 +297,7 @@ const STR = {
   statsUsers:        { zh: "用户", my: "အသုံးပြုသူ", en: "Users" },
   statsPending:      { zh: "待审核", my: "အတည်ပြုရန် ကျန်", en: "Pending" },
   statsRefunds:      { zh: "退款申请", my: "ငွေပြန်တောင်းတာ", en: "Refund requests" },
-  pressAgainExit:    { zh: "再按一次返回退出", my: "နောက်တခါ Back နှိပ်ရင် ထွက်မယ်", en: "Press back again to exit" },
+  pressAgainExit:    { zh: "再按一次返回退出", my: "နောက်ပြန်ခလုတ် နောက်တခါ နှိပ်ရင် ထွက်မယ်", en: "Press back again to exit" },
   coupons:           { zh: "优惠券", my: "Coupon များ", en: "Coupons" },
   createCoupon:      { zh: "新建优惠券", my: "Coupon အသစ် ဖန်တီး", en: "Create coupon" },
   couponCreated:     { zh: "优惠券已创建", my: "Coupon ဖန်တီးပြီးပြီ", en: "Coupon created" },
@@ -313,8 +315,11 @@ const STR = {
   fillCoupon:        { zh: "请填写优惠码和优惠数值", my: "ကုဒ် နဲ့ လျှော့စျေး ဖြည့်ပါ", en: "Fill in the code and discount value" }
 };
 
-let LANG = localStorage.getItem("ml_lang") || "zh";
-if (!["zh", "my", "en"].includes(LANG)) LANG = "zh";
+let LANG = localStorage.getItem("ml_lang") || "";
+if (!["zh", "my", "en"].includes(LANG)) {
+  const nav = (navigator.language || "").toLowerCase();
+  LANG = nav.startsWith("zh") ? "zh" : nav.startsWith("en") ? "en" : "my";
+}
 function t(key) {
   const e = STR[key];
   if (!e) return key;
